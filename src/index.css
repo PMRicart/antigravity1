@@ -1,0 +1,385 @@
+:root {
+  /* Apple-like colors & tokens */
+  --bg-color-light: #f5f5f7;
+  --bg-color-dark: #000000;
+  
+  --text-main-light: #1d1d1f;
+  --text-main-dark: #f5f5f7;
+  
+  --text-muted-light: #86868b;
+  --text-muted-dark: #86868b;
+
+  --glass-bg-light: rgba(255, 255, 255, 0.72);
+  --glass-bg-dark: rgba(28, 28, 30, 0.72);
+  
+  --glass-border-light: rgba(255, 255, 255, 0.5);
+  --glass-border-dark: rgba(255, 255, 255, 0.1);
+  
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+
+  --accent-color: #0071e3;
+  --accent-hover: #0077ED;
+  --accent-disabled: #A1C6EA;
+
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-color-light);
+  color: var(--text-main-light);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  
+  /* Add a subtle background mesh/gradient for a more premium glassmorphism feel */
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(253,16%,7%,0) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(225,39%,30%,0.05) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(339,49%,30%,0.05) 0, transparent 50%);
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: var(--bg-color-dark);
+    color: var(--text-main-dark);
+    background-image: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+/* App Container */
+.app-container {
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Glass Panel / Card */
+.glass-panel {
+  background: var(--glass-bg-light);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 28px;
+  box-shadow: var(--glass-shadow);
+  padding: 40px;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass-panel {
+    background: var(--glass-bg-dark);
+    border-color: var(--glass-border-dark);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Typography Headings */
+.header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-main-light);
+}
+
+.header .subtitle {
+  font-size: 15px;
+  color: var(--text-muted-light);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .header h1 { color: var(--text-main-dark); }
+  .header .subtitle { color: var(--text-muted-dark); }
+}
+
+/* Form Section */
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted-light);
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .input-group label { color: var(--text-muted-dark); }
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.04);
+  padding: 0 16px;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+@media (prefers-color-scheme: dark) {
+  .input-wrapper {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Disable input interactivity visually */
+.input-wrapper:has(input:disabled) {
+  opacity: 0.7;
+}
+
+.currency-symbol, .unit-label {
+  color: var(--text-muted-light);
+  font-size: 17px;
+  font-weight: 400;
+  user-select: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .currency-symbol, .unit-label { color: var(--text-muted-dark); }
+}
+
+.currency-symbol {
+  margin-right: 8px;
+}
+
+.unit-label {
+  margin-left: 8px;
+}
+
+input[type="number"] {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 14px 0;
+  font-size: 17px;
+  color: var(--text-main-light);
+  font-family: inherit;
+  outline: none;
+  font-weight: 400;
+}
+
+@media (prefers-color-scheme: dark) {
+  input[type="number"] { color: var(--text-main-dark); }
+}
+
+input[type="number"]::placeholder {
+  color: rgba(60, 60, 67, 0.3);
+}
+@media (prefers-color-scheme: dark) {
+  input[type="number"]::placeholder { color: rgba(235, 235, 245, 0.3); }
+}
+
+/* Hide arrow for number input */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: rgba(0,0,0,0.08);
+  width: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  .divider { background: rgba(255,255,255,0.1); }
+}
+
+/* Results Section */
+.results-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.results-section h2 {
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: -0.015em;
+  color: var(--text-main-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .results-section h2 { color: var(--text-main-dark); }
+}
+
+/* Rates Grid */
+.rates-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.rate-item {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.4);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.rate-item.highlight {
+  grid-column: span 2;
+  background: rgba(0, 113, 227, 0.1);
+  border-color: rgba(0, 113, 227, 0.2);
+}
+
+.rate-label {
+  font-size: 13px;
+  color: var(--text-muted-light);
+  margin-bottom: 4px;
+}
+
+.rate-value {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-main-light);
+}
+
+.highlight .rate-value {
+  color: var(--accent-color);
+  font-size: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rate-item {
+    background: rgba(0, 0, 0, 0.2);
+    border-color: rgba(255,255,255,0.05);
+  }
+  .rate-label { color: var(--text-muted-dark); }
+  .rate-value { color: var(--text-main-dark); }
+  
+  .rate-item.highlight {
+    background: rgba(10, 132, 255, 0.1);
+    border-color: rgba(10, 132, 255, 0.2);
+  }
+  .highlight .rate-value {
+    color: #0A84FF;
+  }
+}
+
+/* Textarea */
+.proposal-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proposal-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .proposal-group label { color: var(--text-muted-dark); }
+}
+
+textarea {
+  width: 100%;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-family: inherit;
+  border: 1px solid rgba(0,0,0,0.04);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--text-main-light);
+  resize: none;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+}
+
+textarea:disabled {
+  opacity: 0.7;
+}
+
+@media (prefers-color-scheme: dark) {
+  textarea {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-main-dark);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+}
+
+textarea::placeholder {
+  color: rgba(60, 60, 67, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  textarea::placeholder { color: rgba(235, 235, 245, 0.3); }
+}
+
+/* Primary Button */
+.copy-btn {
+  background-color: var(--accent-color);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, opacity 0.2s ease;
+  width: 100%;
+}
+
+.copy-btn:disabled {
+  background-color: var(--accent-disabled);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  .copy-btn:disabled { background-color: rgba(10, 132, 255, 0.3); color: rgba(255,255,255,0.5); }
+}
